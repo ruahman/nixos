@@ -69,11 +69,13 @@ in
     python314Packages.pandas
     python314Packages.matplotlib
     python314Packages.pyzmq
-    marimo
-    mypy
-    isort
-    ruff
+    python314Packages.uv
+    python314Packages.ruff
+    python314Packages.marimo
+    python314Packages.mypy
+    python314Packages.isort
     pyright
+    basedpyright
 
     ## mojo
     mojo-bin

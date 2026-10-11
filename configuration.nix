@@ -66,11 +66,13 @@
     ## containers
     docker
     podman
+    lazydocker
 
     # AI Agents
     claude-code
     claude-agent-acp
     opencode
+    omp
 
     # dictionaries
     hunspell
