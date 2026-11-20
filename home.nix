@@ -136,8 +136,8 @@ in
     # snes9x
 
     # windows emulation
-    wine
-    bottles
+    # wine
+    # bottles
 
     ## rust
     (rust-bin.stable.${MSRV}.default.override {
@@ -166,7 +166,8 @@ in
     clang-tools
     gcc
     seer # gui debugger
-    nnd # tui debugger
+    # nnd # tui debugger
+    gdb # gnu debugger
     binutils
 
     ## zig
@@ -303,8 +304,8 @@ in
     # security
     nmap
     dirb
-    wireshark
-    angryipscanner
+    # wireshark
+    # angryipscanner
 
   ];
 

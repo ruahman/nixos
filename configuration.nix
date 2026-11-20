@@ -241,7 +241,7 @@
 
     hplipWithPlugin # HPLIP with proprietary plugins
     sane-backends # For scanning
-    xsane # Optional GUI scanner tool
+    # xsane # Optional GUI scanner tool
 
   ];
 
