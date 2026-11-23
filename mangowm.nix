@@ -12,6 +12,7 @@
       xkb_rules_layout = "us";
       xkb_rules_variant = "altgr-intl";
       xkb_rules_options = "ctrl:nocaps";
+      trackpad_send_events_mode = "2";
       bind = [
         # Launchers
         "ALT,t,spawn,foot"

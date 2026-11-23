@@ -17,6 +17,8 @@
     ./neovim/root.nix
   ];
 
+  hardware.bluetooth.enable = true;
+
   # mount nvme
   fileSystems."/mnt/nvme" = {
     device = "/dev/nvme0n1p1";
@@ -26,6 +28,7 @@
 
   # Bootloader.
   boot = {
+    kernelModules = [ "rtsx_pci" ];
     loader = {
       systemd-boot = {
         enable = true;
@@ -233,6 +236,9 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     adwaita-icon-theme
+
+    # raspbery pi imager
+    rpi-imager
 
     nano
     git
