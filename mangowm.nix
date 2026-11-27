@@ -36,6 +36,10 @@
         # lock screen
         "SUPER+SHIFT,l,spawn,swaylock"
 
+        # Voxtype push-to-talk (Super+V)
+        # "SUPER,v,spawn,voxtype record start"
+        # "SUPER+SHIFT,v,spawn,voxtype record stop"
+
         # Focus with arrow keys
         "ALT,Left,focusdir,left"
         "ALT,Right,focusdir,right"

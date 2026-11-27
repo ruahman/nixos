@@ -50,6 +50,14 @@ in
           };
         };
 
+        chrome-devtools = {
+          command = "${pkgs.nodejs}/bin/npx";
+          args = [
+            "-y"
+            "chrome-devtools-mcp@latest"
+          ];
+        };
+
       };
     };
 

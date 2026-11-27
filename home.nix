@@ -47,6 +47,23 @@ in
     config.common.default = "*";
   };
 
+  # xdg.configFile."voxtype/config.toml".text = ''
+  #   [hotkey]
+  #   enabled = false  # Disable built-in hotkey, we'll use compositor keybindings
+  #
+  #   [engine]
+  #   name = "cohere"  # or your preferred engine
+  #
+  #   [audio]
+  #   sample_rate = 16000
+  #
+  #   [output]
+  #   method = "text"
+  #
+  #   [state_file]
+  #   path = "auto"  # Required for toggle mode
+  # '';
+
   # Packages that should be installed to the user profile.
   home.packages = with pkgs; [
 
@@ -74,7 +91,7 @@ in
     claude-agent-acp
     # opencode
     # omp
-    voxtype # speach-to-text
+    # voxtype # speach-to-text
 
     ## AWS
     awscli2
@@ -629,5 +646,21 @@ in
     pdfcraft.enable = true;
     photocraft.enable = true;
   };
+
+  # systemd.user.services.voxtype = {
+  #   Unit = {
+  #     Description = "Voxtype voice-to-text daemon";
+  #     After = [ "graphical-session-pre.target" ];
+  #     PartOf = [ "graphical-session.target" ];
+  #   };
+  #   Service = {
+  #     Type = "simple";
+  #     ExecStart = "${pkgs.voxtype}/bin/voxtype";
+  #     Restart = "on-failure";
+  #   };
+  #   Install = {
+  #     WantedBy = [ "graphical-session.target" ];
+  #   };
+  # };
 
 }
