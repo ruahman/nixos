@@ -73,15 +73,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-vite-plus = {
-      url = "github:ryoppippi/nix-vite-plus";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nub-overlay = {
-      url = "github:alleneubank/nub-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # nub-overlay = {
+    #   url = "github:alleneubank/nub-overlay";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     artcraft = {
       url = "github:mahlquistj/artcraft-flake";
@@ -108,8 +103,6 @@
       herdr-nix,
       nvim-mcp,
       claude-desktop-nix-flake,
-      nix-vite-plus,
-      nub-overlay,
       artcraft,
       ...
     }@inputs:
@@ -125,8 +118,7 @@
         odin-overlay.overlays.ols-overlays
         claude-code-nix.overlays.default
         claude-desktop-nix-flake.overlays.default
-        nix-vite-plus.overlays.default
-        nub-overlay.overlays.default
+        # nub-overlay.overlays.default
         artcraft.overlays.default
         (final: prev: {
           herdr = herdr-nix.packages.${prev.system}.default;

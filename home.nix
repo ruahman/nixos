@@ -237,14 +237,12 @@ in
     prettier
     bun
     deno
-    vite-plus
-    nub
     lazynpm
     typescript-language-server
     vscode-langservers-extracted
     superhtml
     vscode-js-debug
-    jetbrains.webstorm
+    # jetbrains.webstorm
     fnm
 
     ## wasm
@@ -262,8 +260,8 @@ in
 
     #db
     sqlite
-    postgresql
-    mariadb
+    # postgresql
+    # mariadb
     lazysql
 
     ## utils/tools
@@ -321,6 +319,7 @@ in
     # security
     nmap
     dirb
+    nss
     # wireshark
     # angryipscanner
 

@@ -44,6 +44,15 @@
 
     # Enable networking
     networkmanager.enable = true;
+
+    # setup hosts
+    hosts = {
+      "127.0.0.1" = [
+        "app.north-west-publisher.org"
+        "admin.north-west-publisher.org"
+        "api.north-west-publisher.org"
+      ];
+    };
   };
 
   # Set your time zone.
@@ -167,14 +176,14 @@
   };
 
   # Virtualization: KVM/QEMU via libvirt
-  virtualisation.libvirtd = {
-    enable = true;
-    qemu = {
-      package = pkgs.qemu_kvm;
-      runAsRoot = true;
-      swtpm.enable = true; # emulated TPM 2.0 — required for Windows 11
-    };
-  };
+  # virtualisation.libvirtd = {
+  #   enable = true;
+  #   qemu = {
+  #     package = pkgs.qemu_kvm;
+  #     runAsRoot = true;
+  #     swtpm.enable = true; # emulated TPM 2.0 — required for Windows 11
+  #   };
+  # };
 
   # Let your user access USB devices and create VMs
   users.extraGroups.vboxusers.members = [ "ruahman" ];
@@ -187,10 +196,10 @@
     enable = true;
   };
 
-  virtualisation.incus = {
-    enable = true;
-    ui.enable = true;
-  };
+  # virtualisation.incus = {
+  #   enable = true;
+  #   ui.enable = true;
+  # };
 
   # Recommended: Incus's bridge networking works best with nftables
   networking.nftables.enable = true;
