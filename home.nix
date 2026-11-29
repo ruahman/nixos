@@ -275,7 +275,8 @@ in
     duf # disk utility find
     delta # diff tool
     difftastic # diff tool
-    pass # passwords
+    # pass # passwords
+    # gnupg # good enough privacy
     # gopass
     yubikey-manager
     # lazygit
@@ -299,7 +300,6 @@ in
     pavucontrol # volume control
     blueman # bluetooth control
     # cloudsmith-cli
-    #gnupg # good enough privacy
 
     # message apps
     telegram-desktop

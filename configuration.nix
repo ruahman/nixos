@@ -170,8 +170,8 @@
       "podman"
       "incus-admin"
     ];
-    packages = with pkgs; [
-    ];
+    # packages = with pkgs; [
+    # ];
     shell = pkgs.nushell;
     #shell = pkgs.bash;
   };
@@ -258,6 +258,7 @@
     hplipWithPlugin # HPLIP with proprietary plugins
     sane-backends # For scanning
     # xsane # Optional GUI scanner tool
+    pass
 
   ];
 
@@ -292,10 +293,10 @@
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
+  programs.gnupg.agent = {
+    enable = true;
+    pinentryPackage = pkgs.pinentry-curses;
+  };
 
   # List services that you want to enable:
 
