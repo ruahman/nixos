@@ -189,12 +189,13 @@
   # Let your user access USB devices and create VMs
   users.extraGroups.vboxusers.members = [ "ruahman" ];
 
-  virtualisation.docker = {
-    enable = true;
-  };
-
-  virtualisation.podman = {
-    enable = true;
+  virtualisation = {
+    docker = {
+      enable = true;
+    };
+    podman = {
+      enable = true;
+    };
   };
 
   # virtualisation.incus = {
