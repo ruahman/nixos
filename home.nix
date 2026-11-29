@@ -235,6 +235,8 @@ in
     tsx
     eslint
     prettier
+    oxfmt
+    oxlint
     bun
     deno
     lazynpm
