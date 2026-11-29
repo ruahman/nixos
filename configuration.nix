@@ -51,6 +51,7 @@
         "app.north-west-publisher.org"
         "admin.north-west-publisher.org"
         "api.north-west-publisher.org"
+        "data.north-west-publisher.org"
       ];
     };
   };
