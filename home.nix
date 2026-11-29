@@ -378,16 +378,20 @@ in
           "C-p" = "move_line_up";
         };
       };
-      languages.language = [
-        {
-          name = "c-sharp";
-          auto-format = true;
-          formatter = {
-            command = "csharpier";
-            args = [ "format" ];
-          };
-        }
-      ];
+      languages = {
+        language-server.gopls.timeout = 60;
+
+        language = [
+          {
+            name = "c-sharp";
+            auto-format = true;
+            formatter = {
+              command = "csharpier";
+              args = [ "format" ];
+            };
+          }
+        ];
+      };
     };
 
     lazygit = {
