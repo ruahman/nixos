@@ -484,6 +484,9 @@ in
       environmentVariables = config.home.sessionVariables;
       loadSessionVariables = false;
       shellAliases = config.home.shellAliases;
+      extraConfig = ''
+        $env.GPG_TTY = (tty)
+      '';
     };
 
     bash.enable = true;
