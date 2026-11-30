@@ -296,7 +296,15 @@
   # programs.mtr.enable = true;
   programs.gnupg.agent = {
     enable = true;
-    pinentryPackage = pkgs.pinentry-curses;
+    # pinentryPackage = pkgs.pinentry-curses;
+    pinentryPackage = pkgs.pinentry-qt;
+  };
+
+  programs.git = {
+    enable = true;
+    config = {
+      commit.gpgsign = true;
+    };
   };
 
   # List services that you want to enable:

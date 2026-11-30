@@ -18,6 +18,8 @@ in
     homeDirectory = "/home/ruahman";
   };
 
+  home.enableNixpkgsReleaseCheck = false;
+
   # import hardware configuration
   imports = [
     ./neovim/home.nix
