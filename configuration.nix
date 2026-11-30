@@ -304,8 +304,11 @@
     enable = true;
     config = {
       init.defaultBranch = "main";
-      user.email = "ruahman@gmail.com";
-      user.name = "ruahman";
+      user = {
+        email = "ruahman@gmail.com";
+        name = "ruahman";
+        signingkey = "6E3E8A5A5474536DE97C8517B16222C030014149";
+      };
       commit.gpgsign = true;
     };
   };
