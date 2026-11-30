@@ -303,6 +303,9 @@
   programs.git = {
     enable = true;
     config = {
+      init.defaultBranch = "main";
+      user.email = "ruahman@gmail.com";
+      user.name = "ruahman";
       commit.gpgsign = true;
     };
   };
