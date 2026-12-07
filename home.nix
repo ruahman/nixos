@@ -97,6 +97,7 @@ in
 
     ## AWS
     awscli2
+    aws-sam-cli
 
     ## Containerization
     podman
