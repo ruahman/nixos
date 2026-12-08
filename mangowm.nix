@@ -15,14 +15,12 @@
       trackpad_send_events_mode = "2";
       bind = [
         # Launchers
-        "ALT,t,spawn,foot"
-        "ALT+SHIFT,t,spawn,ghostty"
-        "ALT,space,spawn,rofi -show drun"
+        "SUPER,Return,spawn,foot"
+        "SUPER,space,spawn,rofi -show drun"
 
         # Window management
-        "ALT,q,killclient"
+        "SUPER,k,killclient"
         "SUPER,m,quit"
-        # "SUPER,r,reload_config"
         "SUPER,f,togglefullscreen"
 
         # Set specific layout
@@ -41,12 +39,12 @@
         # "SUPER+SHIFT,v,spawn,voxtype record stop"
 
         # Focus with arrow keys
-        "ALT,Left,focusdir,left"
-        "ALT,Right,focusdir,right"
-        "ALT,Up,focusdir,up"
-        "ALT,Down,focusdir,down"
-        "SUPER,Left,viewtoleft,0"
-        "SUPER,Right,viewtoright,0"
+        "SUPER,Left,focusdir,left"
+        "SUPER,Right,focusdir,right"
+        "SUPER,Up,focusdir,up"
+        "SUPER,Down,focusdir,down"
+        # "SUPER,Left,viewtoleft,0"
+        # "SUPER,Right,viewtoright,0"
       ]
       ++ lib.concatMap (n: [
         "SUPER,${toString n},view,${toString n}"
@@ -116,7 +114,7 @@
       # Visual layout
       # color = "000000";             # Solid black background
       # image = "/path/to/wall.png"; # Or use a wallpaper image instead
-      image = "/home/ruahman/Pictures/wallhaven-p9pd23_1920x1080.png";
+      image = "/etc/nixos/wallpapers/nixos.png";
       scaling = "fill";
 
       # Indicator options
