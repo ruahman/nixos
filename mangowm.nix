@@ -19,7 +19,7 @@
         "SUPER,space,spawn,rofi -show drun"
 
         # Window management
-        "SUPER,k,killclient"
+        "SUPER,q,killclient"
         "SUPER,m,quit"
         "SUPER,f,togglefullscreen"
 
@@ -39,12 +39,12 @@
         # "SUPER+SHIFT,v,spawn,voxtype record stop"
 
         # Focus with arrow keys
-        "SUPER,Left,focusdir,left"
-        "SUPER,Right,focusdir,right"
-        "SUPER,Up,focusdir,up"
-        "SUPER,Down,focusdir,down"
-        # "SUPER,Left,viewtoleft,0"
-        # "SUPER,Right,viewtoright,0"
+        "SUPER,h,focusdir,left"
+        "SUPER,l,focusdir,right"
+        "SUPER,k,focusdir,up"
+        "SUPER,j,focusdir,down"
+        "SUPER,Left,viewtoleft,0"
+        "SUPER,Right,viewtoright,0"
       ]
       ++ lib.concatMap (n: [
         "SUPER,${toString n},view,${toString n}"
