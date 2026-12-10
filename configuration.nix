@@ -255,6 +255,7 @@
     git
     github-cli # provide authentication for git
     lazygit
+    just
 
     hplipWithPlugin # HPLIP with proprietary plugins
     sane-backends # For scanning
