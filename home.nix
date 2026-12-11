@@ -533,6 +533,42 @@ in
       };
     };
 
+    alacritty = {
+      enable = true;
+      theme = "tokyo_night"; # any theme name from the alacritty-theme package
+      settings = {
+        window = {
+          opacity = 0.85;
+          padding = {
+            x = 8;
+            y = 8;
+          };
+          dimensions = {
+            columns = 100;
+            lines = 25;
+          };
+          decorations = "None"; # makes sense under mangowm
+        };
+
+        font = {
+          normal.family = "JetBrainsMono Nerd Font";
+          size = 18;
+        };
+
+        terminal.shell = {
+          program = "${pkgs.nushell}/bin/nu";
+        };
+
+        # keyboard.bindings = [
+        #   {
+        #     key = "N";
+        #     mods = "Control|Shift";
+        #     action = "SpawnNewInstance";
+        #   }
+        # ];
+      };
+    };
+
     starship = {
       enable = true;
       enableNushellIntegration = true;
