@@ -58,10 +58,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    herdr-nix = {
-      url = "github:herdrdev/herdr-nix"; # Or github:herdrdev/herdr
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # herdr-nix = {
+    #   url = "github:herdrdev/herdr-nix"; # Or github:herdrdev/herdr
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     nvim-mcp = {
       url = "github:linw1995/nvim-mcp";
@@ -100,7 +100,6 @@
       go-overlay,
       odin-overlay,
       claude-code-nix,
-      herdr-nix,
       nvim-mcp,
       claude-desktop-nix-flake,
       artcraft,
@@ -120,9 +119,6 @@
         claude-desktop-nix-flake.overlays.default
         # nub-overlay.overlays.default
         artcraft.overlays.default
-        (final: prev: {
-          herdr = herdr-nix.packages.${prev.system}.default;
-        })
       ];
 
       # Create a pkgs instance with overlays applied

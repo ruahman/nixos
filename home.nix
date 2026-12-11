@@ -90,6 +90,7 @@ in
     docker-language-server
 
     ## development tools
+    herdr-desktop
     bruno
     postman
     posting
