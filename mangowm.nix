@@ -51,6 +51,19 @@
         "SUPER+SHIFT,${toString n},tag,${toString n}"
       ]) (lib.range 1 9);
 
+      window_rule = [
+        "tags:9,app_id:google-chrome"
+        "tags:9,app_id:firefox"
+        "tags:8,app_id:thunar"
+        "tags:7,app_id:com.anthropic.Claude"
+        "tags:5,app_id:zoom"
+        "tags:4,app_id:com.github.PintaProject.Pinta"
+        "tags:3,app_id:Emacs"
+        "tags:2,app_id:org.telegram.desktop"
+        "tags:2,app_id:io.github.tobagin.karere"
+        "tags:1,app_id:foot"
+      ];
+
       exec_once = [
         "swaybg -i /etc/nixos/wallpapers/nixos.png -m fill"
         "swaync"
