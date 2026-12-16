@@ -358,7 +358,7 @@ in
           };
         };
         keys.insert = {
-          "C-[" = "normal_mode";
+          "C-]" = "normal_mode";
           "C-f" = "move_char_right";
           "C-b" = "move_char_left";
           "C-n" = "move_line_down";
