@@ -68,6 +68,7 @@ in
     wl-clipboard
     cliphist
     grim
+    hyprpicker
     gobatmon
     gnome-keyring # for storing passwords
 

@@ -31,6 +31,9 @@
         # screen shot
         "NONE,Print,spawn,sh -c 'grim \"$HOME/Pictures/Screenshots/$(date +%Y%m%d%H%M%S).png\"'"
 
+        # color picker: click a pixel, hex is copied to clipboard
+        "SUPER+SHIFT,c,spawn,hyprpicker -a"
+
         # lock screen
         "SUPER+SHIFT,l,spawn,swaylock"
 
