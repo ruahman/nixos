@@ -245,6 +245,7 @@ in
 
     ## browsers
     google-chrome
+    microsoft-edge
 
     #db
     sqlite
@@ -357,7 +358,7 @@ in
           };
         };
         keys.insert = {
-          "C-j" = "normal_mode";
+          "C-[" = "normal_mode";
           "C-f" = "move_char_right";
           "C-b" = "move_char_left";
           "C-n" = "move_line_down";
@@ -614,6 +615,7 @@ in
       extraConfig = ''
         set -g mouse on
         set-option -g status-position top
+        set-option -g status-style "bg=#7393B3,fg=#1a1b26"
         set -g base-index 1
         set -g pane-base-index 1
 
@@ -625,14 +627,14 @@ in
         set -g popup-style bg=default  
         set -as terminal-overrides ",*:Tc"     # true color, if you still want it
       '';
-      plugins = with pkgs.tmuxPlugins; [
-        {
-          plugin = nord;
-          extraConfig = ''
-            set -g @nord_tmux_date_format "%Y-%m-%d"
-          '';
-        }
-      ];
+      # plugins = with pkgs.tmuxPlugins; [
+      #   {
+      #     plugin = nord;
+      #     extraConfig = ''
+      #       set -g @nord_tmux_date_format "%Y-%m-%d"
+      #     '';
+      #   }
+      # ];
     };
 
     herdr = {

@@ -69,7 +69,7 @@
         "swaync"
         "wl-clipboard"
         "grim"
-        "gobatmon"
+        # "gobatmon" # battery monitor
       ];
 
     };
@@ -147,33 +147,33 @@
     };
   };
 
-  services.swayidle = {
-    enable = true;
-
-    # Target MangoWM's graphical session
-    # systemdTargets = [ "mango-session.target" ];
-    # systemdTargets = [ "graphical-session.target" ];
-
-    # Extra arguments (e.g., -w to wait for command completion)
-    # extraArgs = [ "-w" ];
-
-    timeouts = [
-      {
-        timeout = 300; # 5 minutes
-        # Lock the screen
-        command = "${pkgs.swaylock}/bin/swaylock -fF";
-      }
-      # {
-      #   timeout = 600; # 10 minutes
-      #   # Turn off display using wlr-randr (or your preferred monitor tool)
-      #   command = "${pkgs.wlr-randr}/bin/wlr-randr --output HEADLESS-1 --off";
-      #   resumeCommand = "${pkgs.wlr-randr}/bin/wlr-randr --output HEADLESS-1 --on";
-      # }
-    ];
-
-    events = {
-      before-sleep = "${pkgs.swaylock}/bin/swaylock -fF";
-      lock = "${pkgs.swaylock}/bin/swaylock -fF";
-    };
-  };
+  # services.swayidle = {
+  #   enable = true;
+  #
+  #   # Target MangoWM's graphical session
+  #   # systemdTargets = [ "mango-session.target" ];
+  #   # systemdTargets = [ "graphical-session.target" ];
+  #
+  #   # Extra arguments (e.g., -w to wait for command completion)
+  #   # extraArgs = [ "-w" ];
+  #
+  #   timeouts = [
+  #     {
+  #       timeout = 300; # 5 minutes
+  #       # Lock the screen
+  #       command = "${pkgs.swaylock}/bin/swaylock -fF";
+  #     }
+  #     # {
+  #     #   timeout = 600; # 10 minutes
+  #     #   # Turn off display using wlr-randr (or your preferred monitor tool)
+  #     #   command = "${pkgs.wlr-randr}/bin/wlr-randr --output HEADLESS-1 --off";
+  #     #   resumeCommand = "${pkgs.wlr-randr}/bin/wlr-randr --output HEADLESS-1 --on";
+  #     # }
+  #   ];
+  #
+  #   events = {
+  #     before-sleep = "${pkgs.swaylock}/bin/swaylock -fF";
+  #     lock = "${pkgs.swaylock}/bin/swaylock -fF";
+  #   };
+  # };
 }
