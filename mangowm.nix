@@ -69,7 +69,7 @@
         "swaync"
         "wl-clipboard"
         "grim"
-        # "gobatmon" # battery monitor
+        "gobatmon" # battery monitor
       ];
 
     };
