@@ -359,7 +359,7 @@ in
           };
         };
         keys.insert = {
-          "C-]" = "normal_mode";
+          "C-[" = "normal_mode";
           "C-f" = "move_char_right";
           "C-b" = "move_char_left";
           "C-n" = "move_line_down";
@@ -616,7 +616,7 @@ in
       extraConfig = ''
         set -g mouse on
         set-option -g status-position top
-        set-option -g status-style "bg=#7393B3,fg=#1a1b26"
+        set-option -g status-style "bg=#a9b1d6,fg=#16161e"
         set -g base-index 1
         set -g pane-base-index 1
 
