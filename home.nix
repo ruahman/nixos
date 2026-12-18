@@ -77,6 +77,7 @@ in
     claude-agent-acp
     # opencode
     # omp
+    sox
 
     ## AWS
     awscli2
