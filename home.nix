@@ -124,6 +124,7 @@ in
     ## math
     typst
     tinymist # typst lsp
+    typstwriter # typst ide
     # miktex # latex
     texliveMedium
 
