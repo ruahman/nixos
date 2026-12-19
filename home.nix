@@ -385,19 +385,27 @@ in
               args = [ "format" ];
             };
           }
+          # {
+          #   name = "ruby";
+          #   auto-format = true;
+          #   formatter = {
+          #     command = "rubocop";
+          #     args = [
+          #       "--stdin"
+          #       "foo.rb"
+          #       "-a"
+          #       "--stderr"
+          #       "--fail-level"
+          #       "fatal"
+          #     ];
+          #   };
+          # }
           {
             name = "ruby";
             auto-format = true;
             formatter = {
-              command = "rubocop";
-              args = [
-                "--stdin"
-                "foo.rb"
-                "-a"
-                "--stderr"
-                "--fail-level"
-                "fatal"
-              ];
+              command = "stree";
+              args = [ "format" ];
             };
           }
         ];
