@@ -214,6 +214,7 @@ in
     rubyPackages.nokogiri
     rubyPackages.pry
     rubyPackages.rubocop
+    rubyPackages.syntax_tree
     solargraph
     ruby-lsp
     rbenv
@@ -360,6 +361,9 @@ in
             display-messages = true;
             display-inlay-hints = true;
           };
+          file-picker = {
+            hidden = false;
+          };
         };
         keys.insert = {
           "C-c" = "normal_mode";
@@ -379,6 +383,21 @@ in
             formatter = {
               command = "csharpier";
               args = [ "format" ];
+            };
+          }
+          {
+            name = "ruby";
+            auto-format = true;
+            formatter = {
+              command = "rubocop";
+              args = [
+                "--stdin"
+                "foo.rb"
+                "-a"
+                "--stderr"
+                "--fail-level"
+                "fatal"
+              ];
             };
           }
         ];
@@ -483,6 +502,12 @@ in
       shellAliases = config.home.shellAliases;
       extraConfig = ''
         $env.GPG_TTY = (tty)
+
+        # fuzzy-pick one or more files (Tab to multi-select) and open them in helix
+        def hf [] {
+          let files = (fzf --multi | lines)
+          if ($files | is-not-empty) { hx ...$files }
+        }
       '';
     };
 
