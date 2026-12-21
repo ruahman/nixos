@@ -41,6 +41,13 @@
         # "SUPER,v,spawn,voxtype record start"
         # "SUPER+SHIFT,v,spawn,voxtype record stop"
 
+        # Multi-monitor: focus / send window to the other monitor
+        "SUPER,comma,focusmon,left"
+        "SUPER,period,focusmon,right"
+        "SUPER+SHIFT,comma,tagmon,left"
+        "SUPER+SHIFT,period,tagmon,right"
+        "SUPER,o,focusmon,next" # cycle through monitors with one key
+
         # Focus with arrow keys
         "SUPER,h,focusdir,left"
         "SUPER,l,focusdir,right"
