@@ -533,7 +533,7 @@ in
 
         font-family = "FiraCode Nerd Font";
         window-inherit-font-size = false;
-        font-size = 18;
+        font-size = 24;
 
         window-height = 25;
         window-width = 100;
@@ -566,7 +566,7 @@ in
       enable = true;
       settings = {
         main = {
-          font = "JetBrainsMono Nerd Font:size=18";
+          font = "JetBrainsMono Nerd Font:size=24";
         };
       };
     };
