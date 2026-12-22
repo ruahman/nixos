@@ -533,7 +533,7 @@ in
 
         font-family = "FiraCode Nerd Font";
         window-inherit-font-size = false;
-        font-size = 24;
+        font-size = 30;
 
         window-height = 25;
         window-width = 100;
