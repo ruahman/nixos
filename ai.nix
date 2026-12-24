@@ -70,6 +70,12 @@ in
       };
     };
 
+    # Hermes Agent (Nous Research) — provides the `hermes` CLI
+    hermes-agent = {
+      enable = true;
+      desktop.enable = true; # Hermes Desktop (Electron) + app launcher entry
+    };
+
     pi-coding-agent = {
       enable = true;
       settings.packages = [
@@ -79,6 +85,21 @@ in
         "npm:pi-subagents"
         "npm:pi-mcp-extension"
       ];
+    };
+  };
+
+  services.voxtype = {
+    enable = true;
+    package = pkgs.voxtype-vulkan; # optional, depending on your channel
+    settings = {
+      output = {
+        mode = "type";
+        fallback_to_clipboard = true;
+      };
+      whisper = {
+        model = "base.en";
+        language = "en";
+      };
     };
   };
 }

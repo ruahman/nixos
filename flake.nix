@@ -78,6 +78,11 @@
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     artcraft = {
       url = "github:mahlquistj/artcraft-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -156,6 +161,7 @@
               mangobar.homeManagerModules.default
               nixvim.homeModules.nixvim
               artcraft.homeModules.default
+              inputs.hermes-agent.homeManagerModules.default
             ];
 
             home-manager.users.ruahman = import ./home.nix;

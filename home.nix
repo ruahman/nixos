@@ -78,6 +78,7 @@ in
     # opencode
     # omp
     sox
+    voxtype
 
     ## AWS
     awscli2
@@ -328,6 +329,7 @@ in
           line-number = "relative";
           bufferline = "multiple";
           cursorline = true;
+          auto-info = false;
           cursor-shape = {
             normal = "block";
             insert = "bar";

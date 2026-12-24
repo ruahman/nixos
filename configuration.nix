@@ -248,6 +248,8 @@
   environment.systemPackages = with pkgs; [
     adwaita-icon-theme
 
+    claude-code
+
     # raspbery pi imager
     rpi-imager
 
