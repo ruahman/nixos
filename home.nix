@@ -78,7 +78,6 @@ in
     # opencode
     # omp
     sox
-    voxtype
 
     ## AWS
     awscli2

@@ -37,9 +37,9 @@
         # lock screen
         "SUPER+SHIFT,l,spawn,swaylock"
 
-        # Voxtype push-to-talk (Super+V)
-        # "SUPER,v,spawn,voxtype record start"
-        # "SUPER+SHIFT,v,spawn,voxtype record stop"
+        # Voxtype: Super+V toggles dictation, Super+Shift+V cancels
+        "SUPER,v,spawn,voxtype record toggle"
+        "SUPER+SHIFT,v,spawn,voxtype record cancel"
 
         # Multi-monitor: focus / send window to the other monitor
         "SUPER,comma,focusmon,left"

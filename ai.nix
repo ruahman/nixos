@@ -90,8 +90,15 @@ in
 
   services.voxtype = {
     enable = true;
-    package = pkgs.voxtype-vulkan; # optional, depending on your channel
+    package = pkgs.voxtype-vulkan; # AMD GPU -> Vulkan-accelerated whisper
+    # Puts wtype + wl-clipboard on the service PATH for typing into Wayland apps
+    wayland.display = "wayland-0";
     settings = {
+      # Use compositor keybindings (see mangowm.nix) instead of the evdev hotkey,
+      # which would require membership in the `input` group.
+      hotkey.enabled = false;
+      # The nixpkgs build ships no working OSD frontend (no gtk4, no quickshell QML)
+      osd.enabled = false;
       output = {
         mode = "type";
         fallback_to_clipboard = true;
