@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   inputs,
@@ -86,6 +87,18 @@ in
         "npm:pi-mcp-extension"
       ];
     };
+  };
+
+  # Hermes Agent backend/config — OpenRouter as the model provider.
+  # The API key lives outside the repo in ~/.config/hermes/env (chmod 600):
+  #   OPENROUTER_API_KEY=sk-or-...
+  services.hermes-agent = {
+    enable = true;
+    settings.model = {
+      provider = "openrouter";
+      default = "z-ai/glm-5.2";
+    };
+    environmentFiles = [ "${config.home.homeDirectory}/.config/hermes/env" ];
   };
 
   services.voxtype = {

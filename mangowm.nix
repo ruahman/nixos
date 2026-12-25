@@ -1,5 +1,6 @@
 {
   pkgs,
+  inputs,
   lib,
   ...
 }:
@@ -38,8 +39,9 @@
         "SUPER+SHIFT,l,spawn,swaylock"
 
         # Voxtype: Super+V toggles dictation, Super+Shift+V cancels
-        "SUPER,v,spawn,voxtype record toggle"
-        "SUPER+SHIFT,v,spawn,voxtype record cancel"
+        # (also pokes mangobar via SIGRTMIN+9 so the mic icon updates instantly)
+        "SUPER,v,spawn_shell,voxtype record toggle; sleep 0.2; pkill -RTMIN+9 mangobar"
+        "SUPER+SHIFT,v,spawn_shell,voxtype record cancel; sleep 0.2; pkill -RTMIN+9 mangobar"
 
         # Multi-monitor: focus / send window to the other monitor
         "SUPER,comma,focusmon,left"
@@ -97,6 +99,8 @@
         "window"
       ];
       modules-right = [
+        "custom/voxtype-rec"
+        "custom/voxtype"
         "custom/ssid"
         "custom/wifi"
         "cpu"
@@ -106,6 +110,25 @@
         "clock#date"
         "clock#time"
       ];
+      # Voxtype dictation state: idle / recording / transcribing / stopped.
+      # Polls every second; Super+V also sends SIGRTMIN+9 for an instant refresh.
+      # mangobar has no per-state CSS for custom modules and hides modules with
+      # empty output, so recording gets its own red module (#custom-voxtype-rec)
+      # and the normal one blanks itself while recording.
+      "custom/voxtype-rec" = {
+        exec = ''[ "$(voxtype status 2>/dev/null)" = recording ] && echo "󰍬 REC" || true'';
+        interval = 1;
+        signal = 9;
+        format = "{}";
+        on-click = "voxtype record toggle; sleep 0.2; pkill -RTMIN+9 mangobar";
+      };
+      "custom/voxtype" = {
+        exec = ''case "$(voxtype status 2>/dev/null)" in recording) ;; transcribing) echo "󰔟 …" ;; idle) echo "󰍭" ;; *) echo "󰍭 off" ;; esac'';
+        interval = 1;
+        signal = 9;
+        format = "{}";
+        on-click = "voxtype record toggle; sleep 0.2; pkill -RTMIN+9 mangobar";
+      };
       "custom/ssid" = {
         exec = ''nmcli -t -f ACTIVE,SSID dev wifi | awk -F: '$1=="yes"{print $2}' '';
         interval = 10;
@@ -129,6 +152,19 @@
       };
     };
   };
+
+  # A user style.css replaces mangobar's built-in CSS entirely, so start from
+  # the upstream default and append our overrides.
+  xdg.configFile."mangobar/style.css".text =
+    builtins.readFile "${inputs.mangobar}/style.css"
+    + ''
+
+      /* Voxtype: red pill while recording */
+      #custom-voxtype-rec {
+          background-color: #cc241d;
+          color: #fbf1c7;
+      }
+    '';
 
   programs.swaylock = {
     enable = true;
