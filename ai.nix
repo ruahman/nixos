@@ -77,6 +77,40 @@ in
       desktop.enable = true; # Hermes Desktop (Electron) + app launcher entry
     };
 
+    # OpenClaw — local AI assistant gateway (Home Manager module from nix-openclaw).
+    # Reuses the OpenRouter key from the Hermes env file (the "KEY=" prefix is stripped).
+    # Gateway token lives in ~/.secrets/openclaw-gateway (chmod 600, outside the repo).
+    openclaw = {
+      enable = true;
+      environment.OPENROUTER_API_KEY = "${config.home.homeDirectory}/.config/hermes/env";
+      config = {
+        secrets.providers.gateway = {
+          source = "file";
+          mode = "singleValue";
+          path = "${config.home.homeDirectory}/.secrets/openclaw-gateway";
+        };
+        gateway = {
+          mode = "local";
+          auth.token = {
+            source = "file";
+            provider = "gateway";
+            id = "value";
+          };
+        };
+        agents.defaults.model.primary = "openrouter/z-ai/glm-5.2";
+
+        # Telegram bot (token from @BotFather) in ~/.secrets/telegram-bot-token (chmod 600).
+        # DM access via pairing: message the bot, then
+        #   openclaw pairing list telegram && openclaw pairing approve telegram <CODE>
+        channels.telegram = {
+          enabled = true;
+          tokenFile = "${config.home.homeDirectory}/.secrets/telegram-bot-token";
+          dmPolicy = "pairing";
+          groups."*".requireMention = true;
+        };
+      };
+    };
+
     pi-coding-agent = {
       enable = true;
       settings.packages = [

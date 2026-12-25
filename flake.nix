@@ -83,6 +83,12 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    nix-openclaw = {
+      url = "github:openclaw/nix-openclaw";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     artcraft = {
       url = "github:mahlquistj/artcraft-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -124,6 +130,7 @@
         claude-desktop-nix-flake.overlays.default
         # nub-overlay.overlays.default
         artcraft.overlays.default
+        inputs.nix-openclaw.overlays.default
       ];
 
       # Create a pkgs instance with overlays applied
@@ -162,6 +169,7 @@
               nixvim.homeModules.nixvim
               artcraft.homeModules.default
               inputs.hermes-agent.homeManagerModules.default
+              inputs.nix-openclaw.homeManagerModules.openclaw
             ];
 
             home-manager.users.ruahman = import ./home.nix;
