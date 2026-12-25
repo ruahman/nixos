@@ -25,7 +25,7 @@ in
     ./neovim/home.nix
     ./emacs/emacs.nix
     ./mangowm.nix
-    ./ai.nix
+    ./agents.nix
   ];
 
   home.sessionVariables = {
