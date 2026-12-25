@@ -58,9 +58,6 @@ in
     # file explorer
     thunar
 
-    # bootstick burner
-    caligula
-
     # mangowm
     swaybg # background
     swaynotificationcenter # notifications
@@ -75,13 +72,12 @@ in
     ## AI
     claude-desktop
     claude-agent-acp
-    # opencode
-    # omp
-    sox
+    sox # for audio
 
     ## AWS
     awscli2
     aws-sam-cli
+    (callPackage ./sst.nix { }) # serverless stack
 
     ## Containerization
     podman
