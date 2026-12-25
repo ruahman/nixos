@@ -78,11 +78,12 @@ in
     };
 
     # OpenClaw — local AI assistant gateway (Home Manager module from nix-openclaw).
-    # Reuses the OpenRouter key from the Hermes env file (the "KEY=" prefix is stripped).
+    # OpenRouter key in ~/.secrets/openclaw-env, one line OPENROUTER_API_KEY=sk-or-...
+    # (the "KEY=" prefix is stripped, so keep the file to that single line).
     # Gateway token lives in ~/.secrets/openclaw-gateway (chmod 600, outside the repo).
     openclaw = {
       enable = true;
-      environment.OPENROUTER_API_KEY = "${config.home.homeDirectory}/.config/hermes/env";
+      environment.OPENROUTER_API_KEY = "${config.home.homeDirectory}/.secrets/openclaw-env";
       config = {
         secrets.providers.gateway = {
           source = "file";
@@ -124,15 +125,25 @@ in
   };
 
   # Hermes Agent backend/config — OpenRouter as the model provider.
-  # The API key lives outside the repo in ~/.config/hermes/env (chmod 600):
+  # The API key lives outside the repo in ~/.secrets/hermes-env (chmod 600):
   #   OPENROUTER_API_KEY=sk-or-...
+  #
+  # Discord: the gateway service connects the bot. Its secrets live in
+  # ~/.secrets/hermes-discord.env (chmod 600, outside the repo):
+  #   DISCORD_BOT_TOKEN=...
+  #   DISCORD_ALLOWED_USERS=<your Discord user ID>
+  # The bot needs the Message Content Intent enabled in the Developer Portal.
   services.hermes-agent = {
     enable = true;
+    gateway.enable = true;
     settings.model = {
       provider = "openrouter";
       default = "z-ai/glm-5.2";
     };
-    environmentFiles = [ "${config.home.homeDirectory}/.config/hermes/env" ];
+    environmentFiles = [
+      "${config.home.homeDirectory}/.secrets/hermes-env"
+      "${config.home.homeDirectory}/.secrets/hermes-discord.env"
+    ];
   };
 
   services.voxtype = {
