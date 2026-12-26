@@ -71,6 +71,7 @@ in
 
     ## AI
     claude-desktop
+    openbot # multi-agent desktop workspace (openbot-hub/openbot flake)
     claude-agent-acp
     sox # for audio
 

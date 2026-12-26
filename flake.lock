@@ -558,6 +558,26 @@
         "type": "github"
       }
     },
+    "openbot": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798315475,
+        "narHash": "sha256-m6cfu8TVC5FRtI+jxU9eGKMiEaFbDf6FHFgIcXi8CEw=",
+        "owner": "openbot-hub",
+        "repo": "openbot",
+        "rev": "e81534484056417828f7e239119491a680cd5c5e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "openbot-hub",
+        "repo": "openbot",
+        "type": "github"
+      }
+    },
     "pyproject-build-systems": {
       "inputs": {
         "nixpkgs": [
@@ -649,6 +669,7 @@
         "nixvim": "nixvim",
         "nvim-mcp": "nvim-mcp",
         "odin-overlay": "odin-overlay",
+        "openbot": "openbot",
         "rust-overlay": "rust-overlay",
         "zig-overlay": "zig-overlay"
       }

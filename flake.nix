@@ -89,6 +89,12 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    # OpenBot: local-first multi-agent desktop workspace (package + overlay only)
+    openbot = {
+      url = "github:openbot-hub/openbot";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     artcraft = {
       url = "github:mahlquistj/artcraft-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -131,6 +137,7 @@
         # nub-overlay.overlays.default
         artcraft.overlays.default
         inputs.nix-openclaw.overlays.default
+        inputs.openbot.overlays.default
       ];
 
       # Create a pkgs instance with overlays applied
