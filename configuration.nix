@@ -156,6 +156,18 @@
     };
   };
 
+  # Stop charging at 80%, start charging again below 75%
+  systemd.services.battery-charge-threshold = {
+    description = "Set battery charge thresholds";
+    wantedBy = [ "multi-user.target" "sleep.target" ];
+    after = [ "multi-user.target" "sleep.target" ];
+    serviceConfig.Type = "oneshot";
+    script = ''
+      echo 75 > /sys/class/power_supply/BAT0/charge_control_start_threshold
+      echo 80 > /sys/class/power_supply/BAT0/charge_control_end_threshold
+    '';
+  };
+
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
 
