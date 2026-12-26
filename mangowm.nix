@@ -155,16 +155,14 @@
 
   # A user style.css replaces mangobar's built-in CSS entirely, so start from
   # the upstream default and append our overrides.
-  xdg.configFile."mangobar/style.css".text =
-    builtins.readFile "${inputs.mangobar}/style.css"
-    + ''
+  xdg.configFile."mangobar/style.css".text = builtins.readFile "${inputs.mangobar}/style.css" + ''
 
-      /* Voxtype: red pill while recording */
-      #custom-voxtype-rec {
-          background-color: #cc241d;
-          color: #fbf1c7;
-      }
-    '';
+    /* Voxtype: red pill while recording */
+    #custom-voxtype-rec {
+        background-color: #cc241d;
+        color: #fbf1c7;
+    }
+  '';
 
   programs.swaylock = {
     enable = true;

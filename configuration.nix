@@ -156,11 +156,36 @@
     };
   };
 
+  # MZ-631M USB speaker bar: its firmware reports a bogus 0-0.39 dB volume range,
+  # so PipeWire's slider pins the hardware mixer at 0. Use software volume instead
+  # and leave the hardware mixer alone (it's set to 100% by the udev rule below).
+  services.pipewire.wireplumber.extraConfig."51-mz631m-soft-mixer" = {
+    "monitor.alsa.rules" = [
+      {
+        matches = [ { "device.name" = "~alsa_card.usb-MZ-631M_USB_Speaker_Bar*"; } ];
+        actions.update-props = {
+          "api.alsa.soft-mixer" = true;
+        };
+      }
+    ];
+  };
+
+  # Set the MZ-631M's hardware playback and mic volume to 100% whenever it's plugged in.
+  services.udev.extraRules = ''
+    SUBSYSTEM=="sound", ACTION=="add", KERNEL=="controlC*", ATTRS{idVendor}=="3206", ATTRS{idProduct}=="0631", RUN+="${pkgs.alsa-utils}/bin/amixer -q -c %n cset name='PCM Playback Volume' 100,100", RUN+="${pkgs.alsa-utils}/bin/amixer -q -c %n cset name='PCM Playback Switch' on", RUN+="${pkgs.alsa-utils}/bin/amixer -q -c %n cset name='Mic Capture Volume' 100,100", RUN+="${pkgs.alsa-utils}/bin/amixer -q -c %n cset name='Mic Capture Switch' on"
+  '';
+
   # Stop charging at 80%, start charging again below 75%
   systemd.services.battery-charge-threshold = {
     description = "Set battery charge thresholds";
-    wantedBy = [ "multi-user.target" "sleep.target" ];
-    after = [ "multi-user.target" "sleep.target" ];
+    wantedBy = [
+      "multi-user.target"
+      "sleep.target"
+    ];
+    after = [
+      "multi-user.target"
+      "sleep.target"
+    ];
     serviceConfig.Type = "oneshot";
     script = ''
       echo 75 > /sys/class/power_supply/BAT0/charge_control_start_threshold
