@@ -38,6 +38,15 @@ in
           };
         };
 
+        emacs = {
+          # Bridges stdio to the socket opened by mcp-server.el in the emacs daemon
+          command = "${pkgs.socat}/bin/socat";
+          args = [
+            "-"
+            "UNIX-CONNECT:${config.home.homeDirectory}/.emacs.d/emacs-mcp-server.sock"
+          ];
+        };
+
         playwright = {
           # Use the native binary from nixpkgs instead of npx
           command = "${pkgs.playwright-mcp}/bin/playwright-mcp";
