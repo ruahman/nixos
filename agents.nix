@@ -124,6 +124,9 @@ in
     };
   };
 
+  # nix-openclaw's unit has no [Install] section; without this the gateway never starts.
+  systemd.user.services.openclaw-gateway.Install.WantedBy = [ "default.target" ];
+
   # Hermes Agent backend/config — OpenRouter as the model provider.
   # The API key lives outside the repo in ~/.secrets/hermes-env (chmod 600):
   #   OPENROUTER_API_KEY=sk-or-...
