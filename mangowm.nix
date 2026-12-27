@@ -4,6 +4,13 @@
   lib,
   ...
 }:
+let
+  # Chrome web-app app_ids. Find them with:
+  #   mmsg get all-clients | from json | get clients | select appid title
+  googleCalendar = "chrome-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default";
+  telegram = "chrome-ibblmnobmgdmpoeblocemifbpglakpoi-Default";
+  whatsapp = "chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default";
+in
 {
 
   wayland.windowManager.mango = {
@@ -63,20 +70,22 @@
         "SUPER+SHIFT,${toString n},tag,${toString n}"
       ]) (lib.range 1 9);
 
+      #  to find the appid for apps
+      #  mmsg get all-clients | from json | get clients | select appid title
       window_rule = [
         "tags:9,app_id:google-chrome"
         "tags:9,app_id:firefox"
         "tags:8,app_id:thunar"
         "tags:7,app_id:com.anthropic.Claude"
         "tags:7,app_id:openbot"
-        "tags:7,app_id:discord"
-        "tags:6,app_id:chrome-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default" # google calender
+        "tags:6,app_id:${googleCalendar}"
         "tags:5,app_id:zoom"
         "tags:4,app_id:com.github.PintaProject.Pinta"
-        "tags:3,app_id:Emacs"
+        "tags:3,app_id:emacs"
         "tags:3,app_id:thunderbird"
-        "tags:2,app_id:chrome-ibblmnobmgdmpoeblocemifbpglakpoi-Default" # telegram
-        "tags:2,app_id:chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default" # whatsapp
+        "tags:2,app_id:discord"
+        "tags:2,app_id:${telegram}"
+        "tags:2,app_id:${whatsapp}"
         "tags:1,app_id:foot"
       ];
 
