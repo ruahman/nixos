@@ -68,13 +68,15 @@
         "tags:9,app_id:firefox"
         "tags:8,app_id:thunar"
         "tags:7,app_id:com.anthropic.Claude"
-        "tags:6,app_id:chrome-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default"
+        "tags:7,app_id:openbot"
+        "tags:7,app_id:discord"
+        "tags:6,app_id:chrome-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default" # google calender
         "tags:5,app_id:zoom"
         "tags:4,app_id:com.github.PintaProject.Pinta"
         "tags:3,app_id:Emacs"
         "tags:3,app_id:thunderbird"
-        "tags:2,app_id:org.telegram.desktop"
-        "tags:2,app_id:io.github.tobagin.karere"
+        "tags:2,app_id:chrome-ibblmnobmgdmpoeblocemifbpglakpoi-Default" # telegram
+        "tags:2,app_id:chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default" # whatsapp
         "tags:1,app_id:foot"
       ];
 
