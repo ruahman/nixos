@@ -16,7 +16,7 @@
     ./hardware-configuration.nix
     ./neovim/root.nix
     ./ollama.nix
-    ./n8n.nix
+    # ./n8n.nix
   ];
 
   hardware.bluetooth.enable = true;

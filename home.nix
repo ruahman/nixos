@@ -293,8 +293,8 @@ in
     # cloudsmith-cli
 
     # message apps
-    telegram-desktop
-    karere # opensource whatsapp
+    # telegram-desktop
+    # karere # opensource whatsapp
     signal-desktop
     slack
     discord
