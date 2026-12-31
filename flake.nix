@@ -68,10 +68,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    claude-desktop-nix-flake = {
-      url = "github:poeck/claude-desktop-nix-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # claude-desktop-nix-flake = {
+    #   url = "github:poeck/claude-desktop-nix-flake";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     # nub-overlay = {
     #   url = "github:alleneubank/nub-overlay";
@@ -118,7 +118,7 @@
       odin-overlay,
       claude-code-nix,
       nvim-mcp,
-      claude-desktop-nix-flake,
+      # claude-desktop-nix-flake,
       artcraft,
       ...
     }@inputs:
@@ -133,7 +133,7 @@
         odin-overlay.overlays.odin-overlays
         odin-overlay.overlays.ols-overlays
         claude-code-nix.overlays.default
-        claude-desktop-nix-flake.overlays.default
+        # claude-desktop-nix-flake.overlays.default
         # nub-overlay.overlays.default
         artcraft.overlays.default
         inputs.nix-openclaw.overlays.default

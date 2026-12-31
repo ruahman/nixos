@@ -70,7 +70,7 @@ in
     gnome-keyring # for storing passwords
 
     ## AI
-    claude-desktop
+    # claude-desktop
     openbot # multi-agent desktop workspace (openbot-hub/openbot flake)
     claude-agent-acp
     sox # for audio

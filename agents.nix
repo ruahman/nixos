@@ -152,6 +152,26 @@ in
       provider = "openrouter";
       default = "z-ai/glm-5.2";
     };
+    # Short names for `/model <alias>` (same OpenRouter key as the default).
+    # Writing notes are from a web search on 2026-12-31 (EQ-Bench Creative
+    # Writing v3, Arena). Evidence is thin; test the models yourself.
+    # The default, GLM-5.2, is the best-supported writer: top open-weight
+    # model on EQ-Bench CW v3 by Elo (1745.8).
+    settings.model_aliases = {
+      # Writing: ~10th in Arena's creative-writing ranking (one blog).
+      gemini = { provider = "openrouter"; model = "google/gemini-3.8-flash"; };
+      # Writing: unscored; older V4 trails GLM. Good budget pick for bulk drafts.
+      deepseek = { provider = "openrouter"; model = "deepseek/deepseek-v4.1-flash"; };
+      # Writing: cheap pick; beats much larger models on EQ-Bench CW v3 rubric.
+      gemma = { provider = "openrouter"; model = "google/gemma-4-31b-it"; };
+      # Writing: second opinion to GLM. Older K2.6 has the top open-weight
+      # EQ-Bench CW v3 rubric score (16.67); K3.1 Pro itself unscored.
+      kimi = { provider = "openrouter"; model = "moonshotai/kimi-k3.1-pro"; };
+      # Writing: not researched. 512k ctx, $0.03/$0.12 per 1M in/out (2026-12-31).
+      solar = { provider = "openrouter"; model = "upstage/solar-mini-4-5"; };
+      # Writing: not researched. 256k ctx, $0.30/$0.90 per 1M in/out (2026-12-31).
+      ling = { provider = "openrouter"; model = "inclusionai/ling-3.2-flash"; };
+    };
     environmentFiles = [
       "${config.home.homeDirectory}/.secrets/hermes-env"
       "${config.home.homeDirectory}/.secrets/hermes-discord.env"
