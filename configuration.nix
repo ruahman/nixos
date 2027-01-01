@@ -53,6 +53,7 @@
     file 
     pass
     yq
+    just
 
     ## neovim tooling (neovim itself comes from ./neovim)
     (pkgs.lua5_1.withPackages (lp: with lp; [

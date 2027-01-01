@@ -135,7 +135,6 @@ in
     herdr
     gnumake 
     cmake 
-    just
     watchexec
     inotify-tools # is a set of command-line utilities for monitoring filesystem events
     tree

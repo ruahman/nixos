@@ -19,6 +19,8 @@ Update a single input:
 nix flake update <input-name>
 ```
 
+Shortcuts are in the `justfile`: `just build` (apply), `just update` (update all inputs), `just inputs` (list locked inputs) and `just outdated` (list inputs with newer upstream revisions).
+
 ## Architecture
 
 Single-file NixOS configuration using Flakes. All system configuration lives in `configuration.nix`; `flake.nix` wires together inputs and passes overlays into nixpkgs.
