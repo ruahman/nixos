@@ -64,6 +64,7 @@
         nixvim.nixosModules.nixvim
         home-manager.nixosModules.home-manager
         {
+          home-manager.backupFileExtension = "backup"; # keep files home-manager replaces
           home-manager.extraSpecialArgs = { inherit inputs; };
           home-manager.sharedModules = [
             nixvim.homeModules.nixvim

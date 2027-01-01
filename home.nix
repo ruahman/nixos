@@ -35,14 +35,51 @@ in
     '';
   };
 
+  # herdr panes run bash, so zoxide needs home-manager to manage it
+  programs.bash.enable = true;
+
   programs.starship = {
     enable = true;
     enableNushellIntegration = true;
+    enableBashIntegration = false; # bash uses oh-my-posh (configuration.nix)
   };
 
   programs.carapace = {
     enable = true;
     enableNushellIntegration = true;
+    enableBashIntegration = false;
+  };
+
+  programs.zoxide = {
+    enable = true;
+    enableBashIntegration = true;
+    enableNushellIntegration = true;
+  };
+
+  programs.herdr = {
+    enable = true;
+    package = pkgs.herdr;
+    settings = {
+      onboarding = false;
+      keys = {
+        prefix = "ctrl+b";
+      };
+      theme = {
+        name = "catppuccin";
+      };
+      terminal = {
+        default_shell = "bash";
+      };
+      ui = {
+        agent_panel_sort = "spaces";
+        sound = {
+          enabled = true;
+        };
+        toast = {
+          delivery = "herdr";
+        };
+      };
+    };
   };
 
   home.packages = with pkgs; [
@@ -137,7 +174,6 @@ in
 
     ## tools
     wl-clipboard # clipboard for neovim under WSLg
-    herdr
     gnumake 
     cmake 
     watchexec
