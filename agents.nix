@@ -82,8 +82,8 @@ in
 
     # Hermes Agent (Nous Research) — provides the `hermes` CLI
     hermes-agent = {
-      enable = true;
-      desktop.enable = true; # Hermes Desktop (Electron) + app launcher entry
+      enable = false; # disabled for now
+      desktop.enable = false; # Hermes Desktop (Electron) + app launcher entry (disabled for now)
     };
 
     # OpenClaw — local AI assistant gateway (Home Manager module from nix-openclaw).
@@ -91,7 +91,7 @@ in
     # (the "KEY=" prefix is stripped, so keep the file to that single line).
     # Gateway token lives in ~/.secrets/openclaw-gateway (chmod 600, outside the repo).
     openclaw = {
-      enable = true;
+      enable = false; # disabled for now
       environment.OPENROUTER_API_KEY = "${config.home.homeDirectory}/.secrets/openclaw-env";
       config = {
         secrets.providers.gateway = {
@@ -134,7 +134,9 @@ in
   };
 
   # nix-openclaw's unit has no [Install] section; without this the gateway never starts.
-  systemd.user.services.openclaw-gateway.Install.WantedBy = [ "default.target" ];
+  systemd.user.services.openclaw-gateway = lib.mkIf config.programs.openclaw.enable {
+    Install.WantedBy = [ "default.target" ];
+  };
 
   # Hermes Agent backend/config — OpenRouter as the model provider.
   # The API key lives outside the repo in ~/.secrets/hermes-env (chmod 600):
@@ -146,7 +148,7 @@ in
   #   DISCORD_ALLOWED_USERS=<your Discord user ID>
   # The bot needs the Message Content Intent enabled in the Developer Portal.
   services.hermes-agent = {
-    enable = true;
+    enable = false; # disabled for now
     gateway.enable = true;
     settings.model = {
       provider = "openrouter";
