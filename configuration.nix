@@ -38,6 +38,7 @@
     emacs
     nano
     git
+    github-cli
     lazygit
     wget
     unzip
