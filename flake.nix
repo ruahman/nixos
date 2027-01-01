@@ -31,16 +31,25 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixvim = {
+      url = "github:nix-community/nixvim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # make Nix include the neovim/ and emacs/ git submodules
+    self.submodules = true;
   };
 
-  outputs = { self, nixpkgs, nixos-wsl, zig-overlay, rust-overlay, go-overlay, nub-overlay, claude-code-nix, home-manager, ... }: {
+  outputs = { self, nixpkgs, nixos-wsl, zig-overlay, rust-overlay, go-overlay, nub-overlay, claude-code-nix, home-manager, nixvim, ... }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
         nixos-wsl.nixosModules.default
         ./configuration.nix
+        nixvim.nixosModules.nixvim
         home-manager.nixosModules.home-manager
         {
+          home-manager.sharedModules = [ nixvim.homeModules.nixvim ];
           nixpkgs.overlays = [ 
             zig-overlay.overlays.default 
             rust-overlay.overlays.default

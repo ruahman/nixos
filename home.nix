@@ -5,6 +5,11 @@ let
   zig-version = "0.16.0";
 in
 {
+  imports = [
+    ./neovim/home.nix
+    ./emacs/emacs.nix
+  ];
+
   home.username = "nixos";
   home.homeDirectory = "/home/nixos";
   home.stateVersion = "25.05";
@@ -122,6 +127,7 @@ in
     #taproot-assets
 
     ## tools
+    wl-clipboard # clipboard for neovim under WSLg
     herdr
     gnumake 
     cmake 

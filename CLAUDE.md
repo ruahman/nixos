@@ -33,6 +33,18 @@ Single-file NixOS configuration using Flakes. All system configuration lives in 
 | rust-overlay | Pinned Rust version |
 | go-overlay | Pinned Go version |
 | claude-code-nix | Claude Code integration |
+| home-manager | User configuration (`home.nix`) |
+| nixvim | Neovim configured through Nix |
+
+### Editors (git submodules)
+
+Neovim and Emacs are shared with the `main` branch through submodules, each tracking the `nixos` branch of its repo:
+
+- `neovim/home.nix`: user config, imported by `home.nix`
+- `neovim/root.nix`: system-wide/root config, imported by `configuration.nix`
+- `emacs/emacs.nix` and `emacs/init.el`: Emacs, its packages and daemon, imported by `home.nix`
+
+After a fresh clone, run `git submodule update --init`. To pull newer editor configs, run `git submodule update --remote`.
 
 ### Version Pinning Pattern
 

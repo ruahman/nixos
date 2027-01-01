@@ -8,6 +8,8 @@
 { config, lib, pkgs, ... }:
 
 {
+  # system-wide/root neovim (nixvim)
+  imports = [ ./neovim/root.nix ];
 
   wsl.enable = true;
   wsl.defaultUser = "nixos";
@@ -32,10 +34,13 @@
     shell = pkgs.nushell;
   };
 
+  fonts.packages = with pkgs; [
+    nerd-fonts.im-writing # used by emacs/init.el
+    nerd-fonts.jetbrains-mono
+  ];
+
   environment.systemPackages = with pkgs; [
-    vim
     tmux
-    emacs
     nano
     git
     github-cli
@@ -49,8 +54,7 @@
     pass
     yq
 
-    ## neovim
-    neovim
+    ## neovim tooling (neovim itself comes from ./neovim)
     (pkgs.lua5_1.withPackages (lp: with lp; [
       lua
       luarocks
