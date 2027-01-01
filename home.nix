@@ -111,6 +111,10 @@ in
     # php
     # phpactor
 
+    ## typst
+    typst
+    tinymist # typst lsp
+
     ## html,css,json
     vscode-langservers-extracted
 
