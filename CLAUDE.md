@@ -37,6 +37,9 @@ Single-file NixOS configuration using Flakes. All system configuration lives in 
 | claude-code-nix | Claude Code integration |
 | home-manager | User configuration (`home.nix`) |
 | nixvim | Neovim configured through Nix |
+| nvim-mcp | MCP server for Neovim (`agents.nix`) |
+| hermes-agent | Hermes Agent home-manager module (disabled in `agents.nix`) |
+| nix-openclaw | OpenClaw home-manager module and overlay (disabled in `agents.nix`) |
 
 ### Editors (git submodules)
 
@@ -47,6 +50,10 @@ Neovim and Emacs are shared with the `main` branch through submodules, each trac
 - `emacs/emacs.nix` and `emacs/init.el`: Emacs, its packages and daemon, imported by `home.nix`
 
 After a fresh clone, run `git submodule update --init`. To pull newer editor configs, run `git submodule update --remote`.
+
+### AI Agents
+
+`agents.nix` (imported by `home.nix`, adapted from `main`) configures the shared MCP servers, Claude Code with its skills from `skills/`, and pi for the `nixos` user. Root only gets the plain `claude-code` package from `configuration.nix`. To use the neovim MCP server, start Neovim with the `nvim-mcp` alias and have the agent connect to `/tmp/nvim` (it is not auto-discovered).
 
 ### Version Pinning Pattern
 

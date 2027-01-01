@@ -36,11 +36,26 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # AI agents (used by agents.nix)
+    nvim-mcp = {
+      url = "github:linw1995/nvim-mcp";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent";
+      inputs.home-manager.follows = "home-manager";
+    };
+    nix-openclaw = {
+      url = "github:openclaw/nix-openclaw";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     # make Nix include the neovim/ and emacs/ git submodules
     self.submodules = true;
   };
 
-  outputs = { self, nixpkgs, nixos-wsl, zig-overlay, rust-overlay, go-overlay, nub-overlay, claude-code-nix, home-manager, nixvim, ... }: {
+  outputs = { self, nixpkgs, nixos-wsl, zig-overlay, rust-overlay, go-overlay, nub-overlay, claude-code-nix, home-manager, nixvim, ... }@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
@@ -49,13 +64,19 @@
         nixvim.nixosModules.nixvim
         home-manager.nixosModules.home-manager
         {
-          home-manager.sharedModules = [ nixvim.homeModules.nixvim ];
+          home-manager.extraSpecialArgs = { inherit inputs; };
+          home-manager.sharedModules = [
+            nixvim.homeModules.nixvim
+            inputs.hermes-agent.homeManagerModules.default
+            inputs.nix-openclaw.homeManagerModules.openclaw
+          ];
           nixpkgs.overlays = [ 
             zig-overlay.overlays.default 
             rust-overlay.overlays.default
             go-overlay.overlays.default
             nub-overlay.overlays.default
             claude-code-nix.overlays.default
+            inputs.nix-openclaw.overlays.default
           ];
         }
       ];

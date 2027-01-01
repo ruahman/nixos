@@ -8,6 +8,7 @@ in
   imports = [
     ./neovim/home.nix
     ./emacs/emacs.nix
+    ./agents.nix
   ];
 
   home.username = "nixos";
@@ -20,6 +21,10 @@ in
     enable = true;
     settings = {
       show_banner = false;
+    };
+    shellAliases = {
+      # open neovim on a fixed socket; tell the agent to connect to /tmp/nvim
+      nvim-mcp = "nvim --listen /tmp/nvim";
     };
     extraConfig = ''
       # gpg-agent needs the current terminal to show its passphrase prompt
