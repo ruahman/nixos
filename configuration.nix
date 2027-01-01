@@ -89,6 +89,11 @@
     '';
   };
 
+  programs.gnupg.agent = {
+    enable = true;
+    pinentryPackage = pkgs.pinentry-curses;
+  };
+
   # Add to all users' bashrc
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;

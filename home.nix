@@ -17,6 +17,10 @@ in
       show_banner = false;
     };
     extraConfig = ''
+      # gpg-agent needs the current terminal to show its passphrase prompt
+      if (is-terminal --stdin) {
+        $env.GPG_TTY = (^tty | str trim)
+      }
       fastfetch
     '';
   };
