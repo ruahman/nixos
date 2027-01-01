@@ -53,7 +53,11 @@ After a fresh clone, run `git submodule update --init`. To pull newer editor con
 
 ### AI Agents
 
-`agents.nix` (imported by `home.nix`, adapted from `main`) configures the shared MCP servers, Claude Code with its skills from `skills/`, and pi for the `nixos` user. Root only gets the plain `claude-code` package from `configuration.nix`. To use the neovim MCP server, start Neovim with the `nvim-mcp` alias and have the agent connect to `/tmp/nvim` (it is not auto-discovered).
+`agents.nix` (imported by `home.nix`, adapted from `main`) configures the shared MCP servers, Claude Code with its skills from `skills/`, GitHub Copilot CLI (`copilot`), OpenAI Codex CLI (`codex`), and pi for the `nixos` user. Root only gets the plain `claude-code` package from `configuration.nix`. To use the neovim MCP server, start Neovim with the `nvim-mcp` alias and have the agent connect to `/tmp/nvim` (it is not auto-discovered).
+
+### Local LLMs
+
+`ollama.nix` (imported by `configuration.nix`, adapted from `main`) runs Ollama on `127.0.0.1:11434` on the CPU and pulls the listed models in the background.
 
 ### Version Pinning Pattern
 

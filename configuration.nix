@@ -8,8 +8,11 @@
 { config, lib, pkgs, ... }:
 
 {
-  # system-wide/root neovim (nixvim)
-  imports = [ ./neovim/root.nix ];
+  # system-wide/root neovim (nixvim) and the local LLM server
+  imports = [
+    ./neovim/root.nix
+    ./ollama.nix
+  ];
 
   wsl.enable = true;
   wsl.defaultUser = "nixos";

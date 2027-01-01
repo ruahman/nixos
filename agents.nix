@@ -81,6 +81,25 @@ in
       };
     };
 
+    # GitHub Copilot CLI: provides `copilot`; sign in with /login on first run
+    github-copilot-cli = {
+      enable = true;
+      enableMcpIntegration = true; # reuse programs.mcp.servers
+      mutableSettings = true; # let the CLI save its own model/theme choices
+      settings.autoUpdate = false; # version comes from nixpkgs
+    };
+
+    # OpenAI Codex CLI: provides `codex`; sign in with `codex login` on first run
+    codex = {
+      enable = true;
+      enableMcpIntegration = true; # reuse programs.mcp.servers
+      mutableSettings = true; # let the CLI save its own model/trust choices
+      settings.check_for_update_on_startup = false; # version comes from nixpkgs
+      skills = {
+        herdr = builtins.readFile ./skills/herdr/skill.md;
+      };
+    };
+
     # Hermes Agent (Nous Research) — provides the `hermes` CLI
     hermes-agent = {
       enable = false; # disabled for now
